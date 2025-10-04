@@ -315,3 +315,29 @@ cy.get(':nth-child(6) > .form-control').selectFile('@imagem')
 ```
 
 Esse exemplo mostra como utilizar arquivos de fixture para simular uploads reais, tornando os testes mais completos e próximos do uso do usuário final.
+
+## 🧑‍💻 Uso de Faker para Dados Dinâmicos
+
+O arquivo `cypress/e2e/automation-exercise.cy.js` foi atualizado para utilizar a biblioteca [faker](https://fakerjs.dev/) na geração de dados dinâmicos e realistas durante a execução dos testes.
+
+### Vantagens do uso do faker:
+
+- Gera nomes, e-mails, endereços, empresas, cidades, estados, CEPs e telefones aleatórios a cada execução.
+- Evita conflitos de dados já existentes na aplicação, tornando os testes mais confiáveis.
+- Simula melhor o comportamento real de usuários, aumentando a robustez dos cenários.
+
+**Exemplo de uso no teste:**
+
+```javascript
+import { faker } from '@faker-js/faker';
+
+const email = faker.internet.email();
+const firstName = faker.person.firstName();
+const lastName = faker.person.lastName();
+// ... demais dados
+
+cy.get('[data-qa=signup-name]').type(`${firstName} ${lastName}`)
+cy.get('[data-qa=signup-email]').type(email)
+```
+
+Com isso, os testes de cadastro e validação de e-mail existente se tornam mais dinâmicos e menos suscetíveis a falhas por dados duplicados.
